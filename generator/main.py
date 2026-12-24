@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 from google.auth.transport.requests import Request            # kurir pembaruan token
 from google.oauth2.credentials import Credentials             # wadah izin login
-from google_auth_oauthlib.flow import InstalledAppFlow        # login lewat browser
+from google.auth.exceptions import RefreshError
 from googleapiclient.discovery import build                   # sambungan ke Calendar API
 
 # IMPORT TAMBAHAN UNTUK AI GEMINI
@@ -30,9 +30,15 @@ class Tugas(BaseModel):
 
 def get_service():
     creds = None
+    raw_token = os.getenv("GOOGLE_TOKEN_JSON")
 
-    if os.path.exists("token.json"):
-        creds = Credentials.from_authorized_user_file("token.json", SCOPES)
+    if not raw_token:
+        raise RuntimeError("Token Google Calendar tidak ditemukan. Pastikan GOOGLE_TOKEN_JSON diisi di .env")
+
+    elif raw_token:
+        token_data = json.loads(raw_token)
+        creds = Credentials.from_authorized_user_info(token_data, SCOPES)
+        print("Menggunakan token dari variabel lingkungan GOOGLE_TOKEN_JSON.")
 
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
@@ -42,13 +48,7 @@ def get_service():
                 print(f"Error refreshing credentials: {e}")
                 creds = None  # Token refresh gagal, harus login ulang
         if not creds or not creds.valid:
-            flow = InstalledAppFlow.from_client_secrets_file(
-                "credentials.json", SCOPES
-            )
-            creds = flow.run_local_server(port=0)
-
-        with open("token.json", "w") as token:
-            token.write(creds.to_json())
+            raise RuntimeError("Token Google Calendar tidak valid atau telah kedaluwarsa. Harap buat ulang token dengan menjalankan buat_token.py.")
 
     return build("calendar", "v3", credentials=creds)
 
@@ -78,6 +78,8 @@ def ambil_events():
         )
 
         for ev in events:  # loop ISI rak
+            if ev.get("status") == "cancelled":
+                continue  # lewati event yang dibatalkan
             waktu_mulai = ev["start"].get("dateTime", ev["start"].get("date"))
             waktu_selesai = ev["end"].get("dateTime", ev["end"].get("date"))
 
@@ -132,10 +134,12 @@ def analisis(hasil):
                 print(f"Terdapat masalah saat menganalisis data pada percobaan {percobaan} : {e}")
                 time.sleep(10) # Tunggu sebentar sebelum mencoba lagi
                 print("Mencoba ulang analisis data dengan Gemini...")
-            else:
+            elif percobaan < 15:
                 print(f"Gagal menganalisis data setelah {percobaan} percobaan: {e}")
                 print(f"menunggu {jeda} detik sebelum mencoba lagi...")
                 time.sleep(jeda)
+            else:
+                raise RuntimeError(f"Gagal menganalisis data setelah {percobaan} percobaan: {e}. Harap periksa koneksi internet atau kunci API Gemini Anda.")
 
 def simpan_ke_mongo(hasil_ai):
     """BARU: simpan hasil Gemini sebagai SATU dokumen berlabel 'terbaru'.
@@ -157,19 +161,17 @@ def simpan_ke_mongo(hasil_ai):
     )
 
 
-while True:
-    try:
-        print("Tahap ambil data dari Google Calendar .........")
-        hasil = ambil_events()
+try:
+    print("Tahap ambil data dari Google Calendar .........")
+    hasil = ambil_events()
 
-        print("Tahap analisis data dengan Gemini .........")
-        hasil_ai = analisis(hasil)
+    print("Tahap analisis data dengan Gemini .........")
+    hasil_ai = analisis(hasil)
 
-        print("Tahap simpan data ke MongoDB .........")
-        simpan_ke_mongo(hasil_ai)  # di akhir putaran, kirim ke MongoDB
+    print("Tahap simpan data ke MongoDB .........")
+    simpan_ke_mongo(hasil_ai)  # di akhir putaran, kirim ke MongoDB
 
-        print(f"[{dt.datetime.now():%Y-%m-%d %H:%M}] sinkron berhasil, tersimpan ke MongoDB")
-    except Exception as e:
-        print(f"[{dt.datetime.now():%Y-%m-%d %H:%M}] sinkron gagal: {e}")
+    print(f"[{dt.datetime.now():%Y-%m-%d %H:%M}] sinkron berhasil, tersimpan ke MongoDB")
 
-    time.sleep(1800)  # tidur dulu, lalu ulangi
+except Exception as e:
+    raise RuntimeError(f"[{dt.datetime.now():%Y-%m-%d %H:%M}] sinkron gagal: {e}")
