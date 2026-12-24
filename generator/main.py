@@ -111,7 +111,8 @@ def analisis(hasil):
         "2. pastikan konsistensi format json dan jangan ada karakter tambahan di luar format json."
         "3. buang selain tugas kuliah yang relevan, jangan sertakan data yang tidak relevan."
         "4. Format penulisan tanggal pada 'deadline' WAJIB diubah agar ramah dibaca manusia dalam bahasa Indonesia dengan format Hari dan Tanggal lengkap (Contoh: Senin, 9 November 2026)."
-        "5. untuk deskripsi pengerjaan, kasih saya garis besar ini tugasnya tuh suruh saya ngapain aja, jangan cuma menyalin deskripsi dari Google Calendar.")
+        "5. untuk deskripsi pengerjaan, kasih saya garis besar ini tugasnya tuh suruh saya ngapain aja, jangan cuma menyalin deskripsi dari Google Calendar."
+        "6. urutkan berdasar deadlineterdekat, dari yang paling dekat ke yang paling jauh.")
     while True:
         percobaan += 1
         jeda = 2 * percobaan
