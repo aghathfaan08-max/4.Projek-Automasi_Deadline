@@ -3,7 +3,7 @@ const tabel = document.getElementById('isi-tabel');
 
 async function muatData() {
     try {
-        const response = await fetch('http://127.0.0.1:8000/tugas');
+        const response = await fetch('https://4projek-automasideadline-production.up.railway.app/tugas');
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
