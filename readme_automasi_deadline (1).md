@@ -3,9 +3,9 @@
 Sistem terotomatisasi untuk menarik jadwal dan tugas dari **Google Calendar** (termasuk sinkronisasi Google Classroom), menganalisis serta merapikannya menjadi langkah pengerjaan menggunakan **Google Gemini AI**, menyimpannya ke **MongoDB**, dan menampilkannya melalui antarmuka web sederhana.
 
 ## Live Demo
-- **Frontend (Vercel):** [gatfandeadline.vercel.app](https://gatfandeadline.vercel.app)
-- **Backend API (Railway):** `https://<domain-railway-kamu>.up.railway.app/tugas` *(ganti dengan domain publik Railway milikmu)*
-
+- **Frontend (Vercel):** (https://gatfandeadline.vercel.app)
+- **Backend API (Railway):** https://4projek-automasideadline-production.up.railway.app/tugas
+  
 ## Arsitektur & Alur Kerja
 1. **Generator (`generator/main.py`):** Berjalan berkala (tiap 30 menit) untuk mengambil *event* mendatang dari Google Calendar, memfilter tugas kuliah relevan lewat Gemini AI, dan menyimpan hasilnya ke MongoDB sebagai dokumen `{"_id": "terbaru"}`.
 2. **Backend (`backend/backend.py`):** REST API berbasis **FastAPI** yang mengambil data terbaru dari MongoDB dan menyediakannya melalui *endpoint* `GET /tugas`.
