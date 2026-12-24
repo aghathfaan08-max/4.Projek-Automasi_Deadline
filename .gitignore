@@ -1,0 +1,7 @@
+Api_key.png
+.env
+credentials.json
+token.json
+.vscode/
+__pycache__/
+venv/
