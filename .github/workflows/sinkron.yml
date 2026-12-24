@@ -1,0 +1,22 @@
+name: Sinkron Tugas
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # tiap 30 menit
+  workflow_dispatch:          # tombol "Run workflow" untuk tes manual
+
+jobs:
+  sinkron:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r generator/requirements.txt
+      - run: python generator/main.py
+        env:
+          GOOGLE_TOKEN_JSON: ${{ secrets.GOOGLE_TOKEN_JSON }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
