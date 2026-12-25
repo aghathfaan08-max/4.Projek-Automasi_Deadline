@@ -5,3 +5,4 @@ token.json
 .vscode/
 __pycache__/
 venv/
+buat_token.py
