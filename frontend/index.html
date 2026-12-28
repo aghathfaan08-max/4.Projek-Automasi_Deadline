@@ -5,22 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tugas kuliah</title>
   <script src="tampilan.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <!-- ===== BAGIAN 1: KERANGKA HTML (dipelajari sekarang) ===== -->
-  <h1>Tugas kuliah</h1>
-  <h2>Buatan Gatfan</h2>
-  <p id="info">Memuat tugas...</p>
+<body class="p-4 bg-slate-100 text-slate-900 flex flex-col gap-4">
+  <header class="flex items-center gap-4 rounded-xl bg-slate-900 p-5 text-white">
+    <img
+    src="foto-gatfan.jpeg"
+    alt="Foto Gatfan"
+    class="h-16 w-16 shrink-0 rounded-full object-cover ring-2 ring-slate-700"
+  />
+  <div class="relative rounded-2xl rounded-tl-sm bg-white px-4 py-3 text-sm text-slate-900 shadow-sm">
+    <p id="teks-bubble">Memuat daftar tugas...</p>
+  </div>
+  </header>
 
-  <table border="1">
+  <table class="border border-black bg-white w-">
     <thead>
-      <tr>
-        <th>Mata kuliah</th>
-        <th>Tugas</th>
-        <th>Deadline</th>
-        <th>Deskripsi</th>
-        <th>Saran pengerjaan</th>
+      <tr class="border border-slate-200 bg-white">
+        <th class="border border-black bg-white">Mata kuliah</th>
+        <th class="border border-black bg-white">Tugas</th>
+        <th class="border border-black bg-white">Deadline</th>
+        <th class="border border-black bg-white">Detail</th>
       </tr>
     </thead>
     <tbody id="isi-tabel"></tbody>   <!-- sengaja kosong: diisi JavaScript -->
   </table>
+
+  <div id="modal-1" class="fixed inset-0 hidden flex items-center justify-center bg-black/50">
+    <div id="isi-modal" class="bg-white p-4 w-[70vw]">
+      <section class="flex">
+        <button id="tutup-modal" class="bg-red-500 hover:bg-red-600 text-white ml-auto p-2 rounded" type="button">✕</button>
+      </section>
+      <section class="header items-center">
+        <h3 id="matkul">.......</h3>
+        <p id="deadline">......</p>
+        <p id="judul">.......</p>
+      </section>
+
+      <section class="deskripsi">
+        <p>Deskripsi tugas...</p>
+        <p id="deskripsi">.....</p>
+      </section>
+      
+      <section class="saran">
+        <p>Saran Pengerjaan:</p>
+        <p id="saran">.....</p>
+      </section>
+      
+      <section class="upload">
+        <p>upload PDF</p>
+        <input id="input-pdf" type="file" accept="application/pdf" />
+      </section>
+    </div>
+  </div>
+</body>
