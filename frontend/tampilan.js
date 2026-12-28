@@ -28,7 +28,7 @@ async function muatData() {
             deadline.className = 'border border-black bg-white';
 
             const aksi = document.createElement('td');
-            aksi.className = 'border border-black bg-white';
+            aksi.className = 'border border-black bg-white justify-center text-center';
 
             const button = document.createElement('button');
             button.className = 'bg-blue-500 hover:bg-blue-600 text-white p-2 font-medium rounded';
