@@ -18,18 +18,19 @@
     <p id="teks-bubble">Memuat daftar tugas...</p>
   </div>
   </header>
-
-  <table class="border border-black bg-white w-">
-    <thead>
-      <tr class="border border-slate-200 bg-white">
-        <th class="border border-black bg-white">Mata kuliah</th>
-        <th class="border border-black bg-white">Tugas</th>
-        <th class="border border-black bg-white">Deadline</th>
-        <th class="border border-black bg-white">Detail</th>
-      </tr>
-    </thead>
-    <tbody id="isi-tabel"></tbody>   <!-- sengaja kosong: diisi JavaScript -->
-  </table>
+  <div class="w-full overflow-x-auto rounded-lg">
+    <table class="border border-black bg-white min-w-[640px] w-full border-collapse bg-white">
+      <thead>
+        <tr class="border border-slate-200 bg-white">
+          <th class="border border-black bg-white">Mata kuliah</th>
+          <th class="border border-black bg-white">Tugas</th>
+          <th class="border border-black bg-white">Deadline</th>
+          <th class="border border-black bg-white">Detail</th>
+        </tr>
+      </thead>
+      <tbody id="isi-tabel"></tbody>   <!-- sengaja kosong: diisi JavaScript -->
+    </table>
+  </div>
 
   <div id="modal-1" class="fixed inset-0 hidden flex items-center justify-center bg-black/50">
     <div id="isi-modal" class="bg-white p-4 w-[70vw]">
